@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>INK & SOUL Studio</title>
+<style>
+  :root{
+    --black:#080808;--dark:#111;--card:#161616;--border:#222;
+    --gold:#c9a84c;--gold2:#e8c97a;--white:#f5f5f5;--muted:#888;
+    --red:#e05555;--green:#4caf80;
+    --transition:.35s cubic-bezier(.4,0,.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;}
+
+  /* ─── NAVBAR ─── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;transition:background var(--transition),backdrop-filter var(--transition);}
+  nav.solid{background:rgba(8,8,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+  .logo{font-size:1.35rem;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;}
+  .logo span{color:var(--white);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;transition:color var(--transition);}
+  .nav-links a:hover{color:var(--white);}
+  .nav-cta{background:var(--gold);color:var(--black);padding:.55rem 1.3rem;border:none;border-radius:2px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background var(--transition),transform var(--transition);}
+  .nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all .3s;}
+
+  /* ─── HERO ─── */
+  #hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a1008 40%,#0d0a00 100%);}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.3;}
+  .hero-orb{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.08);}}
+  .hero-content{position:relative;z-index:2;max-width:780px;padding:0 2rem;}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);padding:.4rem 1rem;border-radius:2px;font-size:.75rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:2rem;animation:fadeDown .8s ease both;}
+  .hero-badge::before{content:'✦';}
+  .hero-title{font-size:clamp(2.2rem,5vw,4rem);font-weight:300;line-height:1.2;letter-spacing:-.01em;margin-bottom:1.5rem;animation:fadeUp .9s .1s ease both;}
+  .hero-title em{font-style:normal;color:var(--gold);font-weight:700;}
+  .hero-sub{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:2.5rem;animation:fadeUp .9s .2s ease both;}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .3s ease both;}
+  .btn-primary{background:var(--gold);color:var(--black);padding:.75rem 1.8rem;border:none;border-radius:2px;font-weight:700;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all var(--transition);}
+  .btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.25);}
+  .btn-outline{background:transparent;color:var(--white);padding:.75rem 1.8rem;border:1px solid var(--border);border-radius:2px;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all var(--transition);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .trust-badge{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;background:rgba(8,8,8,.7);border:1px solid var(--border);padding:.5rem 1.2rem;border-radius:2px;font-size:.75rem;color:var(--muted);letter-spacing:.06em;white-space:nowrap;z-index:2;}
+  .trust-badge::before{content:'🛡️';}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ─── SECTIONS ─── */
+  section{padding:7rem 5%;}
+  .section-label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+  .section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2;margin-bottom:1rem;}
+  .section-title strong{font-weight:800;}
+  .section-sub{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:560px;}
+  .divider{width:40px;height:2px;background:var(--gold);margin:1.5rem 0;}
+
+  /* ─── STUDIO ─── */
+  #studio{background:var(--dark);}
+  .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:4rem;}
+  .studio-visual{aspect-ratio:4/3;background:linear-gradient(135deg,#1a1200,#0f0d00);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--border);font-size:3rem;position:relative;overflow:hidden;}
+  .studio-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);}
+  .studio-pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+  .pill{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:.35rem .9rem;border-radius:2px;font-size:.75rem;letter-spacing:.08em;}
+
+  /* ─── ARTISTS ─── */
+  #artists{}
+  .artists-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+  .artist-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:all var(--transition);position:relative;}
+  .artist-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+  .artist-img{height:280px;background:linear-gradient(135deg,#181008,#0f0f0f);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;}
+  .artist-tags{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(8,8,8,.95));padding:1rem .8rem .6rem;display:flex;flex-wrap:wrap;gap:.4rem;transform:translateY(100%);transition:transform var(--transition);}
+  .artist-card:hover .artist-tags{transform:translateY(0);}
+  .artist-tag{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:.25rem .65rem;border-radius:2px;font-size:.7rem;letter-spacing:.08em;}
+  .artist-info{padding:1.2rem;}
+  .artist-name{font-size:1.05rem;font-weight:600;margin-bottom:.25rem;}
+  .artist-role{font-size:.78rem;color:var(--muted);letter-spacing:.06em;}
+
+  /* ─── FAQ ─── */
+  #sss{background:var(--dark);}
+  .faq-list{margin-top:3rem;max-width:720px;}
+  .faq-item{border-bottom:1px solid var(--border);overflow:hidden;}
+  .faq-q{width:100%;background:none;border:none;color:var(--white);text-align:left;padding:1.2rem 0;font-size:.95rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  .faq-q span:last-child{color:var(--gold);font-size:1.2rem;transition:transform var(--transition);flex-shrink:0;}
+  .faq-q.open span:last-child{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;color:var(--muted);font-size:.88rem;line-height:1.8;transition:max-height .4s ease,padding .3s;}
+  .faq-a.open{max-height:200px;padding-bottom:1.2rem;}
+
+  /* ─── FOOTER ─── */
+  footer{border-top:1px solid var(--border);padding:3rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .footer-logo{font-size:1.1rem;font-weight:800;letter-spacing:.18em;color:var(--gold);}
+  .footer-copy{font-size:.78rem;color:var(--muted);}
+
+  /* ─── MODAL OVERLAY ─── */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;}
+  .overlay.active{display:flex;animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .modal{background:#0e0e0e;border:1px solid var(--border);border-radius:6px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;position:relative;animation:slideUp .3s ease;}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+  .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;transition:color var(--transition);z-index:1;}
+  .modal-close:hover{color:var(--white);}
+  .modal-header{padding:2rem 2rem 0;border-bottom:1px solid var(--border);padding-bottom:1.5rem;margin-bottom:0;}
+  .modal-step-label{font-size:.7rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;}
+  .modal-title{font-size:1.5rem;font-weight:300;}
+  .modal-title strong{font-weight:800;}
+  .modal-body{padding:2rem;}
+  .progress-bar{height:2px;background:var(--border);margin-bottom:0;}
+  .progress-fill{height:100%;background:var(--gold);transition:width .4s ease;}
+
+  /* ─── BOOKING STEPS ─── */
+  .step{display:none;}
+  .step.active{display:block;animation:fadeIn .3s ease;}
+  .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+  .choice-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.5rem;cursor:pointer;transition:all var(--transition);text-align:center;}
+  .choice-card:hover,.choice-card.selected{border-color:var(--gold);background:rgba(201,168,76,.06);}
+  .choice-card .icon{font-size:2rem;margin-bottom:.8rem;}
+  .choice-card .label{font-size:.95rem;font-weight:600;margin-bottom:.3rem;}
+  .choice-card .sub{font-size:.78rem;color:var(--muted);}
+  .quiz-q{margin-bottom:2rem;}
+  .quiz-q-title{font-size:1rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+  .quiz-q-num{background:var(--gold);color:var(--black);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;}
+  .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+  .quiz-opt{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:.9rem;cursor:pointer;transition:all var(--transition);font-size:.85rem;text-align:center;}
+  .quiz-opt:hover,.quiz-opt.selected{border-color:var(--gold);color:var(--gold);}
+  .result-card{background:linear-gradient(135deg,rgba(201,168,76,.08),transparent);border:1px solid rgba(201,168,76,.25);border-radius:4px;padding:1.5rem;text-align:center;margin-bottom:1.5rem;}
+  .result-style{font-size:1.8rem;font-weight:800;color:var(--gold);margin:.5rem 0;}
+  .result-desc{font-size:.85rem;color:var(--muted);line-height:1.7;}
+  .size-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1rem;}
+  .size-opt{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:.9rem 1rem;cursor:pointer;transition:all var(--transition);display:flex;flex-direction:column;gap:.2rem;}
+  .size-opt:hover,.size-opt.selected{border-color:var(--gold);}
+  .size-opt .s-name{font-size:.88rem;font-weight:600;}
+  .size-opt .s-range{font-size:.75rem;color:var(--muted);}
+  .body-map-wrap{display:flex;gap:1.5rem;align-items:flex-start;margin-top:1rem;flex-wrap:wrap;}
+  .body-svg-wrap{flex:0 0 180px;}
+  .body-svg-wrap svg{width:100%;height:auto;}
+  .body-part{cursor:pointer;fill:#1a1a1a;stroke:#333;stroke-width:1.5;transition:fill .2s;}
+  .body-part:hover{fill:#2a1f00;stroke:var(--gold);}
+  .body-part.selected{fill:rgba(201,168,76,.2);stroke:var(--gold);}
+  .body-part.private{stroke:#666;}
+  .body-zone-list{flex:1;min-width:180px;}
+  .zone-btn{display:block;width:100%;background:var(--card);border:1px solid var(--border);border-radius:3px;padding:.65rem 1rem;margin-bottom:.5rem;cursor:pointer;color:var(--white);font-size:.82rem;text-align:left;transition:all var(--transition);}
+  .zone-btn:hover,.zone-btn.selected{border-color:var(--gold);color:var(--gold);}
+  .zone-btn.private-zone{border-color:#333;}
+  .zone-btn.private-zone.selected{border-color:var(--red);color:var(--red);}
+  .private-alert{background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.3);border-radius:4px;padding:1rem 1.2rem;margin-top:1rem;font-size:.83rem;color:#e08585;line-height:1.7;display:none;}
+  .private-alert.show{display:block;animation:fadeIn .3s ease;}
+  .private-alert strong{display:block;margin-bottom:.3rem;color:var(--red);}
+  .price-card{background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);border:1px solid rgba(201,168,76,.2);border-radius:4px;padding:1.5rem;margin-bottom:1.2rem;}
+  .price-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;font-size:.88rem;}
+  .price-row:last-child{margin-bottom:0;border-top:1px solid var(--border);padding-top:.7rem;margin-top:.3rem;}
+  .price-label{color:var(--muted);}
+  .price-val{font-weight:700;color:var(--gold);}
+  .price-range{font-size:1.5rem;font-weight:800;color:var(--gold);}
+  .price-warn{background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.3);border-radius:3px;padding:.75rem 1rem;font-size:.78rem;color:#e08585;margin-bottom:1rem;}
+  .ref-box{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+  .ref-num{font-size:1.1rem;font-weight:800;color:var(--gold);letter-spacing:.1em;}
+  .ref-label{font-size:.75rem;color:var(--muted);}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;background:#25D366;color:#fff;padding:.85rem;border:none;border-radius:4px;font-size:.95rem;font-weight:700;letter-spacing:.06em;cursor:pointer;text-decoration:none;transition:all var(--transition);}
+  .wa-btn:hover{background:#20bd5c;transform:translateY(-1px);}
+  .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:1rem;}
+  .cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:3px;font-size:.78rem;cursor:pointer;border:1px solid transparent;transition:all var(--transition);}
+  .cal-day.header{color:var(--muted);font-size:.7rem;cursor:default;border:none;}
+  .cal-day.available{border-color:var(--border);background:var(--card);}
+  .cal-day.available:hover{border-color:var(--gold);color:var(--gold);}
+  .cal-day.selected-day{background:var(--gold);color:var(--black);font-weight:700;border-color:var(--gold);}
+  .cal-day.unavailable{opacity:.25;cursor:not-allowed;}
+  .cal-day.private-only{border-color:rgba(224,85,85,.4);color:#e08585;}
+  .cal-month{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;font-size:.85rem;}
+  .cal-nav{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:.2rem .5rem;transition:color var(--transition);}
+  .cal-nav:hover{color:var(--gold);}
+  .modal-footer{padding:0 2rem 2rem;display:flex;gap:.7rem;flex-wrap:wrap;}
+  .btn-back{background:none;border:1px solid var(--border);color:var(--muted);padding:.65rem 1.3rem;border-radius:2px;font-size:.82rem;letter-spacing:.08em;cursor:pointer;transition:all var(--transition);}
+  .btn-back:hover{border-color:var(--white);color:var(--white);}
+  .btn-next{flex:1;background:var(--gold);color:var(--black);border:none;padding:.7rem 1.5rem;border-radius:2px;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all var(--transition);}
+  .btn-next:hover{background:var(--gold2);}
+  .btn-next:disabled{opacity:.4;cursor:not-allowed;}
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:768px){
+    .nav-links,.nav-cta-wrap{display:none;}
+    .hamburger{display:flex;}
+    .studio-grid{grid-template-columns:1fr;}
+    .choice-grid,.quiz-options,.size-grid{grid-template-columns:1fr;}
+    .body-map-wrap{flex-direction:column;}
+    nav{padding:0 4%;}
+    section{padding:5rem 4%;}
+    .modal-body,.modal-footer{padding:1.2rem;}
+    .modal-header{padding:1.5rem 1.2rem 1rem;}
+  }
+  @media(max-width:480px){
+    .calendar-grid{gap:.25rem;}
+    .cal-day{font-size:.7rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="logo">INK <span>&</span> SOUL</div>
+  <ul class="nav-links">
+    <li><a href="#studio">Stüdyomuz</a></li>
+    <li><a href="#artists">Sanatçılar</a></li>
+    <li><a href="#portfolyo">Portfolyo</a></li>
+    <li><a href="#sss">SSS</a></li>
+  </ul>
+  <div class="nav-cta-wrap">
+    <button class="nav-cta" onclick="openModal()">Randevu &amp; Danışmanlık</button>
+  </div>
+  <button class="hamburger" onclick="openModal()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-badge">İstanbul'un En Prestijli Dövme Stüdyosu</div>
+    <h1 class="hero-title">Bedeniniz tuvaliniz.<br><em>Hikayenizi ölümsüzleştiriyoruz.</em></h1>
+    <p class="hero-sub">Her çizgi bir his, her gölge bir anı. Sanatçılarımız sizin için özel bir deneyim tasarlıyor.</p>
+    <div class="hero-btns">
+      <button class="btn-outline" onclick="document.getElementById('artists').scrollIntoView({behavior:'smooth'})">Sanatçıları Keşfet</button>
+      <button class="btn-primary" onclick="openModal()">Randevu Al</button>
+    </div>
+  </div>
+  <div class="trust-badge">Avrupa Standartlarında %100 Sterilizasyon</div>
+</section>
+
+<!-- ─── STUDIO ─── -->
+<section id="studio">
+  <div class="studio-grid">
+    <div>
+      <p class="section-label">Stüdyomuz</p>
+      <h2 class="section-title">Sanatın <strong>huzur bulduğu</strong> yer</h2>
+      <div class="divider"></div>
+      <p class="section-sub">2014'ten bu yana Beşiktaş'ın kalbinde, hijyen ve estetik kaygısından ödün vermeden çalışıyoruz. Her seans özel, her dövme benzersiz.</p>
+      <div class="studio-pills" style="margin-top:1.5rem;">
+        <span class="pill">🌱 %100 Vegan Mürekkep</span>
+        <span class="pill">🛡️ Tek Kullanım Malzeme</span>
+        <span class="pill">✦ Özel Seans Protokolü</span>
+        <span class="pill">🏆 500+ Memnun Müşteri</span>
+      </div>
+    </div>
+    <div class="studio-visual">🎨</div>
+  </div>
+</section>
+
+<!-- ─── ARTISTS ─── -->
+<section id="artists">
+  <p class="section-label">Sanatçılarımız</p>
+  <h2 class="section-title">Ustalarla <strong>tanışın</strong></h2>
+  <div class="divider"></div>
+  <div class="artists-grid">
+    <div class="artist-card">
+      <div class="artist-img">🎭
+        <div class="artist-tags">
+          <span class="artist-tag">Fine-Line</span>
+          <span class="artist-tag">Minimalizm</span>
+          <span class="artist-tag">Botanik</span>
+        </div>
+      </div>
+      <div class="artist-info">
+        <div class="artist-name">Ece Yılmaz</div>
+        <div class="artist-role">Senior Artist · 7 Yıl Deneyim</div>
+      </div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-img">🖋️
+        <div class="artist-tags">
+          <span class="artist-tag">Realizm</span>
+          <span class="artist-tag">Portre</span>
+          <span class="artist-tag">Siyah-Gri</span>
+        </div>
+      </div>
+      <div class="artist-info">
+        <div class="artist-name">Can Demir</div>
+        <div class="artist-role">Lead Artist · 10 Yıl Deneyim</div>
+      </div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-img">🌊
+        <div class="artist-tags">
+          <span class="artist-tag">Watercolor</span>
+          <span class="artist-tag">Neo-Traditional</span>
+          <span class="artist-tag">Renkli</span>
+        </div>
+      </div>
+      <div class="artist-info">
+        <div class="artist-name">Selin Arslan</div>
+        <div class="artist-role">Artist · 5 Yıl Deneyim</div>
+      </div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-img">⚡
+        <div class="artist-tags">
+          <span class="artist-tag">Geometric</span>
+          <span class="artist-tag">Tribal</span>
+          <span class="artist-tag">Mandala</span>
+        </div>
+      </div>
+      <div class="artist-info">
+        <div class="artist-name">Mert Kaya</div>
+        <div class="artist-role">Artist · 6 Yıl Deneyim</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="sss">
+  <p class="section-label">Sık Sorulan Sorular</p>
+  <h2 class="section-title">Merak <strong>ettikleriniz</strong></h2>
+  <div class="divider"></div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Randevu nasıl oluşturuyorum?</span><span>+</span></button>
+      <div class="faq-a">"Randevu & Danışmanlık" butonuna tıklayarak stil keşif quizimizi doldurabilir, tarz ve bölge seçimlerinizi yaptıktan sonra WhatsApp üzerinden ekibimize ulaşabilirsiniz.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Özel Seans (Private) Protokolü nedir?</span><span>+</span></button>
+      <div class="faq-a">Hassas bölgeler (dekolte, sternum, bel altı) için yalnızca kadın sanatçı ve asistan ile özel saat dilimlerinde gerçekleştirilen, kapalı kabine randevu sürecidir. Mahremiyet önceliklidir.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Vegan mürekkep ne anlama geliyor?</span><span>+</span></button>
+      <div class="faq-a">Stüdyomuzda kullanılan tüm mürekkepler hayvansal içerik barındırmayan, cruelty-free sertifikalı ürünlerdir. Hassas ciltler için de güvenle tercih edilebilir.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Fiyat tahmini neden bir aralık?</span><span>+</span></button>
+      <div class="faq-a">Dövmenin nihai fiyatı; tasarımın karmaşıklığı, oturum süresi ve sanatçının değerlendirmesine göre değişebilir. Online hesaplama yalnızca başlangıç referansı sunar; kesin fiyat konsültasyon sonrası belirlenir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">INK & SOUL</div>
+  <div class="footer-copy">© 2026 Ink & Soul Studio · Beşiktaş, İstanbul</div>
+  <button class="btn-primary" style="font-size:.78rem;padding:.5rem 1.1rem;" onclick="openModal()">Randevu Al →</button>
+</footer>
+
+<!-- ─── BOOKING MODAL ─── -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="modal-header">
+      <div class="modal-step-label" id="stepLabel">Adım 1 / 5</div>
+      <h2 class="modal-title" id="modalTitle"><strong>Nasıl devam etmek istersiniz?</strong></h2>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- STEP 1: Gateway -->
+      <div class="step active" id="step1">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.5rem;">Randevu sürecinizi kişiselleştirmek için bir seçenek seçin.</p>
+        <div class="choice-grid">
+          <div class="choice-card" onclick="selectGateway('ready')">
+            <div class="icon">✅</div>
+            <div class="label">Tasarımım Hazır</div>
+            <div class="sub">Referans görselim var, boyut seçmek istiyorum</div>
+          </div>
+          <div class="choice-card" onclick="selectGateway('discover')">
+            <div class="icon">🔍</div>
+            <div class="label">İlk Defa Yaptıracağım</div>
+            <div class="sub">Ne yaptıracağıma kararsızım, tarzımı bulmak istiyorum</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Style Quiz -->
+      <div class="step" id="step2">
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;">3 kısa soruyla size en uygun tarzı buluyoruz.</p>
+        <div class="quiz-q">
+          <div class="quiz-q-title"><span class="quiz-q-num">1</span> Dövmenizin yarattığı his ne olsun?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectQuiz(0,0,this)">🌙 Fısıltı<br><small style="color:var(--muted)">Narin, gizli, minimal</small></div>
+            <div class="quiz-opt" onclick="selectQuiz(0,1,this)">⚡ Çığlık<br><small style="color:var(--muted)">Güçlü, cesur, dramatik</small></div>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <div class="quiz-q-title"><span class="quiz-q-num">2</span> Tercih ettiğiniz doku?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectQuiz(1,0,this)">🖊️ İnce gölge<br><small style="color:var(--muted)">Soft, akıcı geçişler</small></div>
+            <div class="quiz-opt" onclick="selectQuiz(1,1,this)">✒️ Net çizgi<br><small style="color:var(--muted)">Keskin, tanımlı konturlar</small></div>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <div class="quiz-q-title"><span class="quiz-q-num">3</span> Estetik karakteriniz?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="selectQuiz(2,0,this)">🌿 Sade<br><small style="color:var(--muted)">Temiz, boşluklu, modern</small></div>
+            <div class="quiz-opt" onclick="selectQuiz(2,1,this)">🏺 Geleneksel<br><small style="color:var(--muted)">Zengin, kültürel, katmanlı</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2b: Quiz Result -->
+      <div class="step" id="step2b">
+        <div class="result-card">
+          <div style="font-size:.8rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:.3rem;">Eşleşen Tarzınız</div>
+          <div class="result-style" id="resultStyle">Fine-Line</div>
+          <p class="result-desc" id="resultDesc">İnce çizgiler ve nazik gölgelerle oluşturulan bu tarz, zarafet ve sadeliğin mükemmel birleşimi. Sanatçımız Ece Yılmaz bu alanda uzmanlaşmıştır.</p>
+        </div>
+        <p style="color:var(--muted);font-size:.83rem;line-height:1.7;">Beğendiniz mi? Devam ederek boyut ve bölge seçimine geçebilirsiniz.</p>
+      </div>
+
+      <!-- STEP 3: Size + Body Map -->
+      <div class="step" id="step3">
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.5rem;">Boyut Seçimi</p>
+        <div class="size-grid">
+          <div class="size-opt" onclick="selectSize(this,'XS',500,900)">
+            <span class="s-name">✦ XS — Küçük</span>
+            <span class="s-range">500 – 900 TL · 3×3 cm'e kadar</span>
+          </div>
+          <div class="size-opt" onclick="selectSize(this,'S',1000,1800)">
+            <span class="s-name">✦ S — Orta-Küçük</span>
+            <span class="s-range">1.000 – 1.800 TL · 5×5 cm'e kadar</span>
+          </div>
+          <div class="size-opt" onclick="selectSize(this,'M',2000,3500)">
+            <span class="s-name">✦ M — Orta</span>
+            <span class="s-range">2.000 – 3.500 TL · 10×10 cm'e kadar</span>
+          </div>
+          <div class="size-opt" onclick="selectSize(this,'L',3500,7000)">
+            <span class="s-name">✦ L — Büyük</span>
+            <span class="s-range">3.500 – 7.000 TL · 15+ cm</span>
+          </div>
+        </div>
+
+        <p style="font-size:.85rem;font-weight:600;margin:1.5rem 0 .5rem;">Bölge Seçimi</p>
+        <div class="body-map-wrap">
+          <div class="body-svg-wrap">
+            <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <ellipse class="body-part" cx="50" cy="18" rx="14" ry="16" data-zone="Kafa / Boyun" onclick="selectZone(this)"/>
+              <!-- Chest -->
+              <rect class="body-part private-zone" x="32" y="38" width="36" height="28" rx="3" data-zone="Göğüs (Sternum)" onclick="selectZone(this)"/>
+              <!-- Left arm -->
+              <rect class="body-part" x="14" y="40" width="14" height="50" rx="4" data-zone="Sol Kol" onclick="selectZone(this)"/>
+              <!-- Right arm -->
+              <rect class="body-part" x="72" y="40" width="14" height="50" rx="4" data-zone="Sağ Kol" onclick="selectZone(this)"/>
+              <!-- Belly -->
+              <rect class="body-part" x="32" y="68" width="36" height="26" rx="3" data-zone="Karın" onclick="selectZone(this)"/>
+              <!-- Left hand -->
+              <ellipse class="body-part" cx="21" cy="96" rx="7" ry="5" data-zone="Sol El / Bilek" onclick="selectZone(this)"/>
+              <!-- Right hand -->
+              <ellipse class="body-part" cx="79" cy="96" rx="7" ry="5" data-zone="Sağ El / Bilek" onclick="selectZone(this)"/>
+              <!-- Hip / Lower -->
+              <rect class="body-part private-zone" x="30" y="96" width="40" height="22" rx="3" data-zone="Bel Altı / Kalça" onclick="selectZone(this)"/>
+              <!-- Left leg -->
+              <rect class="body-part" x="30" y="120" width="18" height="60" rx="4" data-zone="Sol Bacak" onclick="selectZone(this)"/>
+              <!-- Right leg -->
+              <rect class="body-part" x="52" y="120" width="18" height="60" rx="4" data-zone="Sağ Bacak" onclick="selectZone(this)"/>
+              <!-- Left foot -->
+              <ellipse class="body-part" cx="39" cy="183" rx="9" ry="5" data-zone="Sol Ayak / Ayak Bileği" onclick="selectZone(this)"/>
+              <!-- Right foot -->
+              <ellipse class="body-part" cx="61" cy="183" rx="9" ry="5" data-zone="Sağ Ayak / Ayak Bileği" onclick="selectZone(this)"/>
+            </svg>
+          </div>
+          <div class="body-zone-list">
+            <p style="font-size:.75rem;color:var(--muted);margin-bottom:.7rem;letter-spacing:.06em;">veya listeden seçin:</p>
+            <button class="zone-btn" onclick="selectZoneByName('Kafa / Boyun',false,this)">Kafa / Boyun</button>
+            <button class="zone-btn" onclick="selectZoneByName('Sol Kol',false,this)">Sol / Sağ Kol</button>
+            <button class="zone-btn" onclick="selectZoneByName('Sol El / Bilek',false,this)">El / Bilek</button>
+            <button class="zone-btn private-zone" onclick="selectZoneByName('Göğüs (Sternum)',true,this)">🔒 Göğüs (Sternum)</button>
+            <button class="zone-btn" onclick="selectZoneByName('Karın',false,this)">Karın</button>
+            <button class="zone-btn private-zone" onclick="selectZoneByName('Bel Altı / Kalça',true,this)">🔒 Bel Altı / Kalça</button>
+            <button class="zone-btn" onclick="selectZoneByName('Sol Bacak',false,this)">Bacak</button>
+            <button class="zone-btn" onclick="selectZoneByName('Sol Ayak / Ayak Bileği',false,this)">Ayak / Ayak Bileği</button>
+          </div>
+        </div>
+        <div class="private-alert" id="privateAlert">
+          <strong>🔒 Özel Seans (Private) Protokolü Uygulanacak</strong>
+          Mahremiyetiniz için bu işleme <strong>Özel Seans (Private)</strong> protokolü uygulanacaktır. Yalnızca kadın sanatçı ve asistan eşliğinde, özel saat dilimlerinde gerçekleştirilir.
+        </div>
+
+        <!-- Calendar -->
+        <div id="calendarWrap" style="display:none;margin-top:1.5rem;">
+          <p style="font-size:.85rem;font-weight:600;margin-bottom:.5rem;" id="calTitle">Tarih Seçin</p>
+          <div class="cal-month">
+            <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+            <span id="calMonthLabel" style="font-size:.85rem;"></span>
+            <button class="cal-nav" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="calendar-grid" id="calGrid"></div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Price + WhatsApp -->
+      <div class="step" id="step4">
+        <div class="ref-box">
+          <div><div class="ref-label">Referans Numaranız</div><div class="ref-num" id="refNum">#RN-000</div></div>
+          <div style="font-size:1.5rem;">📋</div>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span class="price-label">Seçilen Boyut</span><span id="pSize" class="price-val">—</span></div>
+          <div class="price-row"><span class="price-label">Bölge</span><span id="pZone" class="price-val">—</span></div>
+          <div class="price-row"><span class="price-label">Tarih</span><span id="pDate" class="price-val">—</span></div>
+          <div class="price-row"><span class="price-label">Tahmini Fiyat</span><span class="price-range" id="pRange">—</span></div>
+        </div>
+        <div class="price-warn">⚠️ <strong>Lütfen Dikkat:</strong> Bu tutar tahmini bir aralıktır. Tasarımın karmaşıklığı ve oturum süresine göre değişebilir. Kesin fiyat konsültasyon sonrası belirlenir.</div>
+        <a id="waLink" href="#" class="wa-btn" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Referans Görselini WhatsApp'tan Gönder
+        </a>
+        <p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:.7rem;">WhatsApp'ta referans numaranız otomatik olarak iletilecektir.</p>
+      </div>
+
+    </div><!-- end modal-body -->
+
+    <div class="modal-footer" id="modalFooter">
+      <button class="btn-back" id="btnBack" onclick="prevStep()" style="display:none;">← Geri</button>
+      <button class="btn-next" id="btnNext" onclick="nextStep()">Devam Et →</button>
+    </div>
+
+  </div><!-- end modal -->
+</div><!-- end overlay -->
+
+<script>
+// ─── STATE ───
+const state = {
+  currentStep: 1,
+  gateway: null,      // 'ready' | 'discover'
+  quizAnswers: [null, null, null],
+  resultStyle: null,
+  size: null, priceMin: 0, priceMax: 0,
+  zone: null, isPrivate: false,
+  selectedDate: null,
+  refNum: null,
+  calOffset: 0,       // month offset from today
+};
+
+const STYLES = [
+  {name:'Fine-Line',desc:'İnce çizgiler ve nazik gölgelerle oluşturulan bu tarz, zarafet ve sadeliğin mükemmel birleşimi. Sanatçımız Ece Yılmaz bu alanda uzmanlaşmıştır.'},
+  {name:'Blackwork',desc:'Güçlü siyah dolgular ve net silüetlerle oluşturulan etkileyici bir estetik. Cesur ruhlara özel.'},
+  {name:'Watercolor',desc:'Serbest fırça darbeleri ve renk geçişleriyle hayat bulan, tabloya dönüşen deri sanatı.'},
+  {name:'Geometric',desc:'Matematiksel hassasiyetle çizilen simetrik formlar. Anlam ve düzen bir arada.'},
+];
+
+function getStyleFromQuiz(){
+  const a = state.quizAnswers;
+  if(a[0]===0 && a[2]===0) return STYLES[0]; // whisper + simple = fine-line
+  if(a[0]===1 && a[1]===1) return STYLES[1]; // bold + sharp = blackwork
+  if(a[0]===0 && a[1]===0) return STYLES[2]; // whisper + shadow = watercolor
+  return STYLES[3]; // default geometric
+}
+
+// ─── MODAL ───
+function openModal(){
+  document.getElementById('overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+  renderStep();
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+// ─── STEP RENDER ───
+const STEP_IDS = ['step1','step2','step2b','step3','step4'];
+const STEP_LABELS = ['Adım 1 · Başlangıç','Adım 2 · Stil Keşfi','Adım 3 · Sonuç','Adım 4 · Bölge & Tarih','Adım 5 · Fiyat & Randevu'];
+const STEP_TITLES = [
+  '<strong>Nasıl devam etmek istersiniz?</strong>',
+  '<strong>Tarzınızı</strong> keşfedelim',
+  '<strong>Eşleşme</strong> bulundu!',
+  'Boyut ve <strong>bölge</strong> seçin',
+  '<strong>Özet</strong> ve WhatsApp',
+];
+const PROGRESS = [10,35,55,75,100];
+
+let stepIndex = 0;
+
+function renderStep(){
+  STEP_IDS.forEach((id,i)=>{
+    document.getElementById(id).classList.toggle('active',i===stepIndex);
+  });
+  document.getElementById('stepLabel').textContent = STEP_LABELS[stepIndex];
+  document.getElementById('modalTitle').innerHTML = STEP_TITLES[stepIndex];
+  document.getElementById('progressFill').style.width = PROGRESS[stepIndex]+'%';
+  document.getElementById('btnBack').style.display = stepIndex>0?'block':'none';
+  const next = document.getElementById('btnNext');
+  if(stepIndex===4){next.style.display='none';}
+  else{next.style.display='flex';next.style.flex='1';}
+}
+
+function nextStep(){
+  if(stepIndex===0){
+    if(!state.gateway)return;
+    if(state.gateway==='ready'){stepIndex=3;} // skip quiz
+    else{stepIndex=1;}
+  } else if(stepIndex===1){
+    if(state.quizAnswers.includes(null))return;
+    const s=getStyleFromQuiz();
+    state.resultStyle=s;
+    document.getElementById('resultStyle').textContent=s.name;
+    document.getElementById('resultDesc').textContent=s.desc;
+    stepIndex=2;
+  } else if(stepIndex===2){
+    stepIndex=3;
+    initCalendar();
+  } else if(stepIndex===3){
+    if(!state.size||!state.zone||!state.selectedDate)return;
+    buildSummary();
+    stepIndex=4;
+  }
+  renderStep();
+  document.getElementById('modal').scrollTop=0;
+}
+
+function prevStep(){
+  if(stepIndex===3 && state.gateway==='ready'){stepIndex=0;}
+  else if(stepIndex===3){stepIndex=2;}
+  else if(stepIndex===2){stepIndex=1;}
+  else if(stepIndex===1){stepIndex=0;}
+  else if(stepIndex===4){stepIndex=3;}
+  renderStep();
+}
+
+// ─── STEP 1: GATEWAY ───
+function selectGateway(type){
+  state.gateway=type;
+  document.querySelectorAll('.choice-card').forEach(c=>c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+
+// ─── STEP 2: QUIZ ───
+function selectQuiz(q,ans,el){
+  state.quizAnswers[q]=ans;
+  el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ─── STEP 3: SIZE ───
+function selectSize(el,code,min,max){
+  document.querySelectorAll('.size-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  state.size=code; state.priceMin=min; state.priceMax=max;
+}
+
+// ─── STEP 3: ZONE ───
+function selectZone(svgEl){
+  document.querySelectorAll('.body-part').forEach(p=>p.classList.remove('selected'));
+  svgEl.classList.add('selected');
+  const zone=svgEl.dataset.zone;
+  const isPrivate=svgEl.classList.contains('private-zone');
+  applyZone(zone,isPrivate);
+  // sync list
+  document.querySelectorAll('.zone-btn').forEach(b=>b.classList.remove('selected'));
+}
+
+function selectZoneByName(zone,isPrivate,el){
+  document.querySelectorAll('.zone-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.querySelectorAll('.body-part').forEach(p=>{
+    p.classList.toggle('selected',p.dataset.zone===zone);
+  });
+  applyZone(zone,isPrivate);
+}
+
+function applyZone(zone,isPrivate){
+  state.zone=zone; state.isPrivate=isPrivate;
+  const alert=document.getElementById('privateAlert');
+  alert.classList.toggle('show',isPrivate);
+  const wrap=document.getElementById('calendarWrap');
+  wrap.style.display='block';
+  const title=document.getElementById('calTitle');
+  title.textContent=isPrivate?'🔒 Özel Seans Tarihleri':'Tarih Seçin';
+  renderCalendar();
+}
+
+// ─── CALENDAR ───
+function initCalendar(){
+  state.calOffset=0;
+  if(state.zone){document.getElementById('calendarWrap').style.display='block';renderCalendar();}
+}
+
+function changeMonth(d){state.calOffset+=d;renderCalendar();}
+
+function renderCalendar(){
+  const today=new Date();
+  const target=new Date(today.getFullYear(),today.getMonth()+state.calOffset,1);
+  const months=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  document.getElementById('calMonthLabel').textContent=months[target.getMonth()]+' '+target.getFullYear();
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  ['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].forEach(d=>{
+    const el=document.createElement('div');
+    el.className='cal-day header';el.textContent=d;grid.appendChild(el);
+  });
+  const firstDay=(target.getDay()+6)%7;
+  for(let i=0;i<firstDay;i++){const el=document.createElement('div');el.className='cal-day';grid.appendChild(el);}
+  const daysInMonth=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();
+  for(let d=1;d<=daysInMonth;d++){
+    const date=new Date(target.getFullYear(),target.getMonth(),d);
+    const isPast=date<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const isWed=date.getDay()===3;
+    const el=document.createElement('div');
+    if(isPast){el.className='cal-day unavailable';el.textContent=d;}
+    else if(state.isPrivate){
+      // private: only wed+sat
+      const isSat=date.getDay()===6;
+      if(isWed||isSat){el.className='cal-day available private-only';el.textContent=d;el.onclick=()=>selectDay(el,date);}
+      else{el.className='cal-day unavailable';el.textContent=d;}
+    } else {
+      if(date.getDay()===0){el.className='cal-day unavailable';el.textContent=d;}
+      else{el.className='cal-day available';el.textContent=d;el.onclick=()=>selectDay(el,date);}
+    }
+    if(state.selectedDate && date.toDateString()===state.selectedDate.toDateString()){
+      el.classList.remove('available','private-only');el.classList.add('selected-day');
+    }
+    grid.appendChild(el);
+  }
+}
+
+function selectDay(el,date){
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('selected-day'));
+  el.classList.remove('available','private-only');el.classList.add('selected-day');
+  state.selectedDate=date;
+}
+
+// ─── STEP 4: SUMMARY ───
+function buildSummary(){
+  const rn='#RN-'+Math.floor(Math.random()*800+100);
+  state.refNum=rn;
+  document.getElementById('refNum').textContent=rn;
+  document.getElementById('pSize').textContent=state.size;
+  document.getElementById('pZone').textContent=state.zone+(state.isPrivate?' 🔒':'');
+  const d=state.selectedDate;
+  const months=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  document.getElementById('pDate').textContent=d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+  document.getElementById('pRange').textContent=state.priceMin.toLocaleString('tr-TR')+' TL – '+state.priceMax.toLocaleString('tr-TR')+' TL';
+  const msg=encodeURIComponent('Merhaba, '+rn+' numaralı randevu talebim var. Bölge: '+state.zone+', Boyut: '+state.size+'. Referans görselimi paylaşmak istiyorum.');
+  document.getElementById('waLink').href='https://wa.me/905555555555?text='+msg;
+}
+
+// ─── FAQ ───
+function toggleFaq(btn){
+  const ans=btn.nextElementSibling;
+  btn.classList.toggle('open');
+  ans.classList.toggle('open');
+}
+
+// ─── NAVBAR ───
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('solid',window.scrollY>60);
+});
+</script>
+</body>
+</html>
